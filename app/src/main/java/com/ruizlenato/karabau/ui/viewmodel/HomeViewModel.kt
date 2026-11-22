@@ -286,6 +286,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 _displayedBookmarks.value = displayed.toImmutableList()
                 viewModelScope.launch { cacheManager.saveBookmarks(bookmarksData) }
+                // Un lien enregistré entre-temps (partage, ajout) a pu entrer dans un dossier : sans recharger le contenu
+                // des dossiers, il s'afficherait sans son dossier jusqu'au prochain rafraîchissement de l'onglet Listes.
+                if (isRefresh) loadListsInternal(isRefresh = false)
             }
 
             is ApiResult.Error -> {

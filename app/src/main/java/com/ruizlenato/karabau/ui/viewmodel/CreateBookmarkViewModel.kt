@@ -156,8 +156,12 @@ class CreateBookmarkViewModel(application: Application) : AndroidViewModel(appli
             is ApiResult.NetworkError -> return saved
         }
 
-        if (folderId != null && savedLink.bookmarkId != null) {
-            when (val added = repository.addBookmarkToList(folderId, savedLink.bookmarkId)) {
+        if (folderId != null) {
+            // Sans identifiant dans la réponse du serveur, le dossier ne peut pas être appliqué : on le dit au lieu
+            // d'annoncer « Enregistré » alors que le lien n'est pas dans le dossier choisi.
+            val bookmarkId = savedLink.bookmarkId
+                ?: return ApiResult.Error("NO_BOOKMARK_ID", "Lien enregistré, mais pas rangé dans le dossier : le serveur n'a pas renvoyé son identifiant.")
+            when (val added = repository.addBookmarkToList(folderId, bookmarkId)) {
                 is ApiResult.Success -> Unit
                 // Le lien est enregistré : on le signale quand même, le dossier n'a pas pu être appliqué.
                 is ApiResult.Error -> return added
