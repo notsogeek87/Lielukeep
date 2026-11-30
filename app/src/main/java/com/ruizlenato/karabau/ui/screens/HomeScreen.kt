@@ -635,7 +635,6 @@ private fun HomeContent(
     val chips = remember(allBookmarks, lists, folderMembership) { folderChips(allBookmarks, lists, folderMembership) }
     val folderNames = remember(lists) { foldersOf(lists).associate { it.id to it.name } }
     val favouriteCount = remember(allBookmarks) { allBookmarks.count { it.favourited } }
-    val readLaterCount = remember(allBookmarks) { allBookmarks.count { it.isReadLater() } }
 
     when {
         isLoading -> LinkSkeletonList()
@@ -686,7 +685,6 @@ private fun HomeContent(
                     folderMembership = folderMembership,
                     totalCount = allBookmarks.size,
                     favouriteCount = favouriteCount,
-                    readLaterCount = readLaterCount,
                     actions = linkActions,
                     batchActions = batchActions,
                     onFilterChange = onFilterChange,

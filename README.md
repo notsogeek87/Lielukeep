@@ -8,7 +8,7 @@ publie une release GitHub `v<version>` avec les APK (arm64-v8a, armeabi-v7a, x86
 ## Fonctions ajoutées au fork
 
 - **Accueil = liste des liens** : recherche (titre, URL, note, site ; sans accents ni casse ; tous les mots), puces
-  *Tous / Favoris / À lire / un dossier* avec compteur, tri du plus récent au plus ancien, lignes « confort ».
+  *Tous / Favoris / un dossier* avec compteur, tri du plus récent au plus ancien, lignes « confort ».
 - **Actions** : toucher = onglet Chrome intégré (Custom Tabs) ; glisser à droite = favori, à gauche = archiver (avec
   « Annuler ») ; menu ⋮ ; appui long = fiche détaillée.
 - **Ajout** : menu Partager d'Android et bouton « + » (propose l'URL du presse-papiers) ; choix du dossier (dernier

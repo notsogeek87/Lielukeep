@@ -13,7 +13,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.outlined.Bookmarks
 import androidx.compose.material.icons.outlined.FilterAlt
 import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Surface
@@ -105,7 +104,6 @@ internal fun LinkListContent(
     folderMembership: Map<String, Set<String>>,
     totalCount: Int,
     favouriteCount: Int,
-    readLaterCount: Int,
     actions: LinkActions,
     batchActions: BatchActions,
     onFilterChange: (LinkFilter) -> Unit,
@@ -173,7 +171,6 @@ internal fun LinkListContent(
             folderChips = visibleFolderChips,
             totalCount = totalCount,
             favouriteCount = favouriteCount,
-            readLaterCount = readLaterCount,
             onFilterChange = onFilterChange
         )
 
@@ -231,7 +228,6 @@ private fun FilterChipsRow(
     folderChips: List<FolderChip>,
     totalCount: Int,
     favouriteCount: Int,
-    readLaterCount: Int,
     onFilterChange: (LinkFilter) -> Unit
 ) {
     Row(
@@ -253,13 +249,6 @@ private fun FilterChipsRow(
             onClick = { onFilterChange(LinkFilter.Favorites) },
             label = { Text(stringResource(R.string.filter_favorites, favouriteCount)) },
             leadingIcon = { ChipIcon(Icons.Outlined.StarBorder) },
-            shape = ChipShape
-        )
-        FilterChip(
-            selected = filter == LinkFilter.ReadLater,
-            onClick = { onFilterChange(LinkFilter.ReadLater) },
-            label = { Text(stringResource(R.string.filter_read_later, readLaterCount)) },
-            leadingIcon = { ChipIcon(Icons.Outlined.Schedule) },
             shape = ChipShape
         )
         folderChips.forEach { chip ->
