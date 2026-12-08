@@ -1,9 +1,11 @@
 package com.ruizlenato.karabau.data.remote
 
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
@@ -48,7 +50,16 @@ object RetrofitClient {
             }
         }
 
+        val serverUrl = baseUrl.ensureTrailingSlash().toHttpUrl()
         val client = OkHttpClient.Builder()
+            .addNetworkInterceptor { chain ->
+                // Recheck each redirect before sending custom authentication headers or request data.
+                val target = chain.request().url
+                if (target.scheme != serverUrl.scheme || target.host != serverUrl.host || target.port != serverUrl.port) {
+                    throw IOException("API request redirected outside the configured server")
+                }
+                chain.proceed(chain.request())
+            }
             .addInterceptor(loggingInterceptor)
             .addInterceptor { chain ->
                 val request = chain.request().newBuilder()
@@ -67,7 +78,7 @@ object RetrofitClient {
             .build()
 
         val retrofit = Retrofit.Builder()
-            .baseUrl(baseUrl.ensureTrailingSlash())
+            .baseUrl(serverUrl)
             .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
