@@ -131,6 +131,7 @@ jobs:
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: v${{ steps.ids.outputs.version }}
+          target_commitish: ${{ github.sha }}
           name: "${{ steps.ids.outputs.app_name }} ${{ steps.ids.outputs.version }} (build ${{ github.run_number }})"
           prerelease: false
           files: artifact/*.apk
