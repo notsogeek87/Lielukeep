@@ -20,7 +20,13 @@ L'app appelle directement l'API de Karakeep : le serveur reste la source de vér
 
 Vérifier avant de pousser : `scripts/verify.sh` (`--fast` pour les seules vérifications statiques).
 
+Les mises à jour intégrées utilisent LieluGit Updater 1.1.0. Android peut les installer sans confirmation
+quand ses conditions sont remplies. Play Protect peut toujours proposer une analyse.
+
 ## Signature des releases
+
+La CI vérifie chaque APK destiné à la publication. Le certificat LieluKeep déjà distribué a pour empreinte
+SHA-256 `62ae980b70952f4d4834a26260d5c8fdf9c97f5e3425c2250df58b55a8c81e82`.
 
 Les releases de `main` sont signées avec une clé secrète fournie par 4 secrets GitHub Actions (`KEYSTORE_BASE64`,
 `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) ; la CI refuse de publier sans eux. Création de la clé :

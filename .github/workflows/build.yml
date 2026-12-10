@@ -79,7 +79,8 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            umask 077
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           else
             echo "Pas de KEYSTORE_BASE64 : signature avec le keystore versionné."
@@ -91,6 +92,24 @@ jobs:
       # Sur toutes les branches : une branche dont l'APK release ne se construit pas ne doit pas être fusionnée.
       - name: Build release APKs
         run: ./gradlew assembleRelease --no-daemon
+
+      - name: Remove temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Verify the production APK signer
+        if: ${{ env.PUBLISH == 'true' || env.KEYSTORE_FILE != '' }}
+        run: |
+          expected="$(sed -n 's/^productionSigningSha256=//p' gradle.properties)"
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/release/*.apk)
+          if [ "${#apks[@]}" -eq 0 ]; then
+            echo "::error::Aucun APK release trouvé"
+            exit 1
+          fi
+          for apk in "${apks[@]}"; do
+            bash scripts/verify-production-signature.sh "$apk" "$expected"
+          done
 
       - name: Rename APKs
         if: env.PUBLISH == 'true'

@@ -30,6 +30,7 @@ fun UpdatePrompt(viewModel: AppUpdateViewModel) {
 
     // ON_START : au lancement ET quand l'app, restée en mémoire, repasse au premier plan.
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.checkOnOpen() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.resumeInstallAfterPermission() }
 
     if (dismissed) return
 
@@ -77,7 +78,7 @@ fun UpdatePrompt(viewModel: AppUpdateViewModel) {
                     if (viewModel.canInstallPackages()) {
                         UpdateSteps(
                             intro = "Il ne reste qu'à l'installer.",
-                            steps = listOf("Touchez « Installer », puis confirmez avec « Mettre à jour »."),
+                            steps = listOf("Touchez « Installer ». Android peut demander une confirmation."),
                         )
                     } else {
                         UpdateSteps(
@@ -86,7 +87,7 @@ fun UpdatePrompt(viewModel: AppUpdateViewModel) {
                                 listOf(
                                     "Touchez « Installer » : les réglages Android s'ouvrent.",
                                     "Activez « Autoriser depuis cette source », puis revenez en arrière.",
-                                    "Touchez de nouveau « Installer » et confirmez.",
+                                    "L’installation reprend quand vous revenez dans l’application.",
                                 ),
                         )
                     }

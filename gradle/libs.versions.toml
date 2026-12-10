@@ -21,7 +21,7 @@ securityCrypto = "1.1.0-alpha06"
 coil = "2.7.0"
 ossLicenses = "17.1.0"
 aboutLibraries = "15.0.0-b01"
-lielugitUpdater = "1.0.0"
+lielugitUpdater = "1.1.0"
 browser = "1.8.0"
 
 [libraries]
